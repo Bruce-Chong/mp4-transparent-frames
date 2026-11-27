@@ -33,8 +33,14 @@ def _prepare_windows_gpu_dlls() -> None:
         nvidia = Path(base) / "nvidia"
         if not nvidia.is_dir():
             continue
-        for sub in ("cublas", "cudnn", "cuda_runtime", "cuda_nvrtc"):
-            candidates.append(nvidia / sub / "bin")
+        # CUDA 12 wheels: nvidia/<lib>/bin
+        # CUDA 13 wheels: nvidia/cu13/bin[/x86_64], nvidia/cudnn/bin
+        for bin_dir in nvidia.rglob("bin"):
+            if bin_dir.is_dir():
+                candidates.append(bin_dir)
+                arch = bin_dir / "x86_64"
+                if arch.is_dir():
+                    candidates.append(arch)
     seen: set[str] = set()
     for directory in candidates:
         if not directory.is_dir():

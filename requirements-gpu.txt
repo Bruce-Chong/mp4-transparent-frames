@@ -3,6 +3,6 @@ numpy>=1.24.0
 opencv-python>=4.8.0
 Pillow>=10.0.0
 rembg[gpu]>=2.0.50
-nvidia-cublas-cu12
-nvidia-cudnn-cu12
-nvidia-cuda-runtime-cu12
+# onnxruntime-gpu 1.32+ needs CUDA 13 (not cu12)
+onnxruntime-gpu[cuda,cudnn]>=1.32.0
+nvidia-cublas~=13.0
